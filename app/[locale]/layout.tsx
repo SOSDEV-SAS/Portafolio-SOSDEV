@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import MotionExperience from "../components/MotionExperience";
 import { uiContent } from "../content";
 import {
   getWhatsappUrl,
@@ -12,16 +14,30 @@ import {
 } from "../site-config";
 import "../globals.css";
 
+const sans = IBM_Plex_Sans({
+  variable: "--font-sosdev-sans",
+  subsets: ["latin"],
+  weight: "variable",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  variable: "--font-sosdev-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
 const themeScript = `
   (function () {
     try {
       var saved = localStorage.getItem("sosdev-theme");
-      var theme = saved === "dark" || saved === "light" ? saved : "light";
+      var theme = saved === "dark" || saved === "light" ? saved : "dark";
       document.documentElement.dataset.theme = theme;
       document.documentElement.style.colorScheme = theme;
     } catch (_) {
-      document.documentElement.dataset.theme = "light";
-      document.documentElement.style.colorScheme = "light";
+      document.documentElement.dataset.theme = "dark";
+      document.documentElement.style.colorScheme = "dark";
     }
   })();
 `;
@@ -42,11 +58,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#07110d" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#101310",
+  colorScheme: "dark light",
 };
 
 export function generateStaticParams() {
@@ -68,11 +81,17 @@ export default async function LocaleLayout({
   const copy = uiContent[locale];
 
   return (
-    <html lang={locale} data-theme="light" suppressHydrationWarning>
+    <html
+      className={`${sans.variable} ${mono.variable}`}
+      lang={locale}
+      data-theme="dark"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <MotionExperience />
         <a className="skip-link" href="#main-content">{copy.skip}</a>
         <SiteHeader locale={locale} />
         <main id="main-content">{children}</main>

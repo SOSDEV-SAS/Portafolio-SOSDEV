@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import ContactForm from "./ContactForm";
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from "./Icons";
 import SystemMap from "./SystemMap";
 import {
   contactContent,
@@ -21,7 +23,7 @@ import {
 } from "../site-config";
 
 function Arrow() {
-  return <span aria-hidden="true">→</span>;
+  return <ArrowRightIcon className="inline-icon" />;
 }
 
 function PageHero({
@@ -55,8 +57,8 @@ function PageHero({
           </Link>
         </div>
       </div>
-      <div className="page-hero-graphic" aria-hidden="true">
-        <span>01</span><i /><span>02</span><i /><span>03</span>
+      <div className="service-artwork" aria-hidden="true" data-reveal>
+        <Image src="/assets/sosdev-modular-connections.webp" alt="" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 40vw" />
       </div>
     </section>
   );
@@ -90,7 +92,7 @@ function CallToAction({
           rel="noreferrer"
           data-analytics="whatsapp_click"
         >
-          WhatsApp ↗
+          WhatsApp <ArrowUpRightIcon className="inline-icon" />
         </a>
       </div>
     </section>
@@ -113,17 +115,17 @@ function DirectChannels({ locale }: { locale: Locale }) {
         >
           <span className="channel-symbol">W</span>
           <span><small>{copy.whatsappLabel}</small><strong>{contactPhoneDisplay}</strong></span>
-          <i aria-hidden="true">↗</i>
+          <ArrowUpRightIcon className="inline-icon" />
         </a>
         <a href={`mailto:${contactEmail}`} data-analytics="email_click">
           <span className="channel-symbol">@</span>
           <span><small>{copy.emailLabel}</small><strong>{contactEmail}</strong></span>
-          <i aria-hidden="true">↗</i>
+          <ArrowUpRightIcon className="inline-icon" />
         </a>
         <a href={`tel:${contactPhoneHref}`}>
           <span className="channel-symbol">T</span>
           <span><small>{copy.phoneLabel}</small><strong>{contactPhoneDisplay}</strong></span>
-          <i aria-hidden="true">↗</i>
+          <ArrowUpRightIcon className="inline-icon" />
         </a>
       </div>
       <div className="privacy-note">
@@ -145,7 +147,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="home-hero section-shell">
         <div className="home-hero-copy" data-reveal>
           <span className="eyebrow"><i className="status-dot" />{copy.eyebrow}</span>
-          <h1>{copy.title}</h1>
+          <h1>{copy.title.split(locale === "es" ? "crecimiento." : "growth.")[0]}<em>{locale === "es" ? "crecimiento." : "growth."}</em></h1>
           <p>{copy.description}</p>
           <div className="hero-actions">
             <Link className="button button-primary" href={getPath(locale, "contact")}>
@@ -187,7 +189,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="solution-card-grid">
           {copy.serviceCards.map((card) => (
             <Link className="solution-card" href={getPath(locale, card.key)} key={card.number} data-reveal>
-              <div className="card-topline"><span>{card.number}</span><i aria-hidden="true">↗</i></div>
+              <div className="card-topline"><span>{card.number}</span><ArrowUpRightIcon className="inline-icon" /></div>
               <h3>{card.title}</h3>
               <p>{card.copy}</p>
               <div className="card-path" aria-hidden="true"><i /><i /><i /></div>
@@ -268,7 +270,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
               <Link
                 href={item.key === "services" ? `${getPath(locale, "contact")}?service=web_app` : getPath(locale, item.key)}
                 aria-label={`${ui.learnMore}: ${item.title}`}
-              >↗</Link>
+              ><ArrowUpRightIcon className="inline-icon" /></Link>
             </article>
           ))}
         </div>
@@ -331,7 +333,7 @@ export function PricingPage({ locale }: { locale: Locale }) {
               <div className="pricing-card-head"><span>{plan.name}</span><small>{plan.suffix}</small></div>
               <div className="pricing-value"><strong>{plan.price}</strong>{plan.currency ? <span>{plan.currency}</span> : null}</div>
               <p>{plan.description}</p>
-              <ul>{plan.features.map((feature) => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+              <ul>{plan.features.map((feature) => <li key={feature}><CheckIcon className="inline-icon" />{feature}</li>)}</ul>
               <p className="pricing-exclusions"><strong>{locale === "es" ? "No incluido:" : "Not included:"}</strong> {plan.exclusions}</p>
               <Link
                 className={`button ${plan.featured ? "button-primary" : "button-secondary"}`}
