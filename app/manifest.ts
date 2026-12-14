@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Next.js 16: metadata route prerenderizada en output: "export".
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "SOSDEV — Desarrollo de software",

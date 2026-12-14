@@ -16,6 +16,9 @@ function getLanguageAlternates(page: PageKey) {
   };
 }
 
+// Next.js 16: metadata route prerenderizada en output: "export".
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return pageKeys.flatMap((page) =>
     locales.map((locale) => ({

@@ -15,10 +15,18 @@ Rama: `migration/cloudflare-pages`. Produccion actual (`master`) NO fue modifica
 2. Crear cuenta Resend, verificar dominio/remitente de envio y generar API key. Los registros SPF/DKIM no deben romper el correo existente.
 3. Crear widget Cloudflare Turnstile, autorizar los hostnames de prueba y produccion. Obtener site key y secret key.
 
+## Advertencia: NO crear un Worker mediante autoconfiguracion
+Un error `WORKER_SELF_REFERENCE` vinculado a `sosdev-profesional` (codigo Cloudflare 10143) indica que se esta intentando desplegar un **Worker** con OpenNext, no el sitio estatico Pages previsto en esta rama. No hay `wrangler.toml`, `wrangler.jsonc` ni `@opennextjs/cloudflare` en esta rama y NO se requiere ninguno.
+- No usar **Import repository** de la ruta principal que crea un Worker con `wrangler deploy`.
+- En Workers & Pages > Create application, buscar al final **Get started / Continue to Pages** y luego **Import an existing Git repository**.
+- Si `portafolio-sosdev` ya es un proyecto Worker creado por error, crear un proyecto **Pages** aparte con otro nombre temporal (por ejemplo, `sosdev-portfolio-pages`). No modificar bindings para intentar desplegarlo como OpenNext.
+- La compilacion en Pages debe generar `out/`, y el despliegue no debe ejecutar `wrangler deploy`. Las Pages Functions se recogen automaticamente desde `functions/`.
+- Mantener `sosdev.com.co` apuntando al servicio actual hasta comprobar `*.pages.dev`.
+
 ## Configurar nuevo proyecto Pages (sin cambiar aun DNS)
-1. Cloudflare > Workers & Pages > Create > Pages > Connect to Git. Autorizar la organizacion SOSDEV-SAS.
+1. Cloudflare > Workers & Pages > Create application > **Continue to Pages / Get started** (enlace al pie) > Import an existing Git repository. Autorizar la organizacion SOSDEV-SAS.
 2. Seleccionar `Portafolio-SOSDEV` y, para pruebas de esta rama, usar `migration/cloudflare-pages` como production branch del proyecto de pruebas (NO asociar todavia el dominio).
-3. Build command: `npm run build`.
+3. Framework preset: **Next.js (Static HTML Export)**. Build command: `npm run build`.
 4. Build output directory: `out`. Root directory: `/`.
 5. Build environment variable: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Se incorpora al HTML en tiempo de compilacion.
 6. Variables/secrets runtime para **Production** y **Preview**, segun corresponda:
@@ -47,7 +55,7 @@ npx wrangler pages dev out    # Para probar Pages Functions localmente (requiere
 Usar `.dev.vars` local (ignorado por Git), nunca commitear llaves.
 
 ### Advertencias
-- No se ha ejecutado una compilacion desde este asistente: verificar la accion de GitHub y el build de Cloudflare antes de cambiar DNS.
+- La primera ejecucion de GitHub Actions fallo en `/robots.txt` por metadata dinamica. Esta rama incorpora `dynamic = "force-static"` en `robots.ts`, `sitemap.ts` y `manifest.ts`. Verificar nuevamente el workflow y el build de Pages antes de cambiar DNS.
 - Resend y Turnstile deben configurarse para que el formulario funcione. Sin ellos, el frontend puede verse, pero la API rechaza el envio.
 - El `Dockerfile` fue eliminado en esta rama: el `master` conserva intacta la configuracion del homelab.
 - No hay garantia absoluta de disponibilidad, pero Pages no depende de que el homelab permanezca encendido.
