@@ -1,35 +1,15 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import JsonLd from "../../components/JsonLd";
-import MarketingPage from "../../components/MarketingPages";
-import { faqContent, pricingContent, seoContent, uiContent } from "../../content";
+import JsonLd from "./JsonLd";
+import MarketingPage from "./MarketingPages";
+import { faqContent, pricingContent, seoContent, uiContent } from "../content";
 import {
   contactEmail,
   contactPhoneHref,
-  getPageKey,
   getPath,
-  isLocale,
-  locales,
-  pageKeys,
   siteUrl,
   type Locale,
   type PageKey,
-} from "../../site-config";
-
-type RouteParams = {
-  locale: string;
-  slug?: string[];
-};
-
-type PageProps = {
-  params: Promise<RouteParams>;
-};
-
-function resolveRoute(params: RouteParams): { locale: Locale; page: PageKey } | null {
-  if (!isLocale(params.locale) || (params.slug?.length ?? 0) > 1) return null;
-  const page = getPageKey(params.locale, params.slug?.[0]);
-  return page ? { locale: params.locale, page } : null;
-}
+} from "../site-config";
 
 function localizedUrls(page: PageKey) {
   return {
@@ -39,21 +19,7 @@ function localizedUrls(page: PageKey) {
   };
 }
 
-export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    pageKeys.map((page) => {
-      const path = getPath(locale, page).split("/").filter(Boolean);
-      return { locale, slug: path.length > 1 ? [path[1]] : [] };
-    }),
-  );
-}
-
-export const dynamicParams = false;
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const route = resolveRoute(await params);
-  if (!route) return {};
-  const { locale, page } = route;
+export function buildMetadata(locale: Locale, page: PageKey): Metadata {
   const seo = seoContent[locale][page];
   const canonical = `${siteUrl}${getPath(locale, page)}`;
   const alternates = localizedUrls(page);
@@ -199,15 +165,11 @@ function getSchemas(locale: Locale, page: PageKey) {
   return schemas;
 }
 
-export default async function LocalizedPage({ params }: PageProps) {
-  const route = resolveRoute(await params);
-  if (!route) notFound();
-  const schemas = getSchemas(route.locale, route.page);
-
+export default function LocalizedPage({ locale, page }: { locale: Locale; page: PageKey }) {
   return (
     <>
-      <JsonLd data={schemas} />
-      <MarketingPage locale={route.locale} page={route.page} />
+      <JsonLd data={getSchemas(locale, page)} />
+      <MarketingPage locale={locale} page={page} />
     </>
   );
 }

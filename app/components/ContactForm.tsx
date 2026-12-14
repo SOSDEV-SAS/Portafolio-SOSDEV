@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import Script from "next/script";
 import { formContent } from "../content";
 import { getWhatsappUrl, type Locale, type PageKey } from "../site-config";
 
@@ -10,6 +11,8 @@ type ApiResponse = {
   ok?: boolean;
   code?: string;
 };
+
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const supportedServices = new Set([
   "landing",
@@ -45,6 +48,7 @@ export default function ContactForm({
 
   const showError = (code?: string) => {
     const errors = copy.errors as Record<string, string>;
+    window.turnstile?.reset();
     setStatus("error");
     setMessage(errors[code ?? ""] ?? errors.SEND_FAILED);
     requestAnimationFrame(() => statusRef.current?.focus());
@@ -71,7 +75,13 @@ export default function ContactForm({
       website: String(data.get("website") ?? ""),
       locale,
       page: sourcePage,
+      turnstileToken: String(data.get("cf-turnstile-response") ?? ""),
     };
+
+    if (!turnstileSiteKey || !payload.turnstileToken) {
+      showError("INVALID_FORM");
+      return;
+    }
 
     try {
       const response = await fetch("/api/contact", {
@@ -90,6 +100,7 @@ export default function ContactForm({
       setStatus("success");
       setMessage(copy.success);
       form.reset();
+      window.turnstile?.reset();
       requestAnimationFrame(() => statusRef.current?.focus());
     } catch {
       showError("NETWORK");
@@ -104,6 +115,9 @@ export default function ContactForm({
         <p>{copy.required}</p>
       </div>
 
+      {turnstileSiteKey ? (
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
+      ) : null}
       <form ref={formRef} className="contact-form" onSubmit={handleSubmit} noValidate={false}>
         <div className="form-row">
           <label>
@@ -188,6 +202,10 @@ export default function ContactForm({
           <span>{copy.consent}</span>
         </label>
 
+        {turnstileSiteKey ? (
+          <div className="cf-turnstile" data-sitekey={turnstileSiteKey} />
+        ) : null}
+
         <button
           className="button button-primary form-submit"
           type="submit"
@@ -217,4 +235,11 @@ export default function ContactForm({
       </form>
     </div>
   );
+}
+
+// Tipado local de Turnstile (sin dependencia adicional).
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
 }

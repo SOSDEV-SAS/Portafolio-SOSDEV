@@ -1,0 +1,30 @@
+name: Validar exportacion Cloudflare Pages
+on:
+  push:
+    branches:
+      - migration/cloudflare-pages
+  pull_request:
+    branches:
+      - master
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Comprobar salida estatica y Pages Functions
+        run: |
+          test -f out/es.html
+          test -f out/en.html
+          test -f out/es/contacto.html
+          test -f out/en/contact.html
+          test -f out/_redirects
+          test -f out/_headers
+          test -f out/_routes.json
+          test -f functions/api/contact.ts
+          test -f functions/api/health.ts
