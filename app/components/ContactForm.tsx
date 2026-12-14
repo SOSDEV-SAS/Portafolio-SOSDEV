@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 import { formContent } from "../content";
 import { getWhatsappUrl, type Locale, type PageKey } from "../site-config";
 
@@ -212,7 +213,7 @@ export default function ContactForm({
           disabled={status === "loading"}
         >
           {status === "loading" ? copy.submitting : copy.submit}
-          <span aria-hidden="true">→</span>
+          <ArrowRightIcon className="inline-icon" />
         </button>
 
         {status !== "idle" ? (
@@ -227,7 +228,7 @@ export default function ContactForm({
             <p>{message}</p>
             {status === "error" ? (
               <a href={getWhatsappUrl(locale)} target="_blank" rel="noreferrer">
-                WhatsApp ↗
+                WhatsApp <ArrowUpRightIcon className="inline-icon" />
               </a>
             ) : null}
           </div>

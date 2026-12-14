@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 import { getPageKey, getPath, type Locale, type PageKey } from "../site-config";
 import { uiContent } from "../content";
 
@@ -61,7 +62,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const currentPage = getPageKey(locale, slug) ?? "home";
   const nextLocale: Locale = locale === "es" ? "en" : "es";
   const languageHref = getPath(nextLocale, currentPage);
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -116,8 +117,12 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     const nextTheme: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
     document.documentElement.style.colorScheme = nextTheme;
-    localStorage.setItem("sosdev-theme", nextTheme);
     setTheme(nextTheme);
+    try {
+      localStorage.setItem("sosdev-theme", nextTheme);
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
   };
 
   const isSolutionActive = solutionPages.includes(currentPage);
@@ -156,7 +161,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                     aria-current={currentPage === page ? "page" : undefined}
                   >
                     <span>{label}</span>
-                    <span aria-hidden="true">↗</span>
+                    <ArrowUpRightIcon className="inline-icon" />
                   </Link>
                 ))}
               </div>
@@ -260,7 +265,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                   href={getPath(locale, page)}
                   aria-current={currentPage === page ? "page" : undefined}
                 >
-                  {label}<span aria-hidden="true">↗</span>
+                  {label}<ArrowUpRightIcon className="inline-icon" />
                 </Link>
               ))}
               <Link
@@ -286,7 +291,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                 {copy.language}
               </Link>
               <Link className="button button-primary" href={getPath(locale, "contact")}>
-                {copy.quote}<span aria-hidden="true">→</span>
+                {copy.quote}<ArrowRightIcon className="inline-icon" />
               </Link>
             </div>
           </div>
