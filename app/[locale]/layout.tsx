@@ -84,6 +84,7 @@ export default async function LocaleLayout({
     <html
       className={`${sans.variable} ${mono.variable}`}
       lang={locale}
+      data-scroll-behavior="smooth"
       data-theme="dark"
       suppressHydrationWarning
     >

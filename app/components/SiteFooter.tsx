@@ -31,6 +31,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
 
         <div className="footer-column">
           <strong>{copy.solutions}</strong>
+          <Link href={getPath(locale, "webApps")}>{copy.webApps}</Link>
           <Link href={getPath(locale, "services")}>{copy.services}</Link>
           <Link href={getPath(locale, "ecommerce")}>{copy.ecommerce}</Link>
           <Link href={getPath(locale, "sales")}>{copy.sales}</Link>

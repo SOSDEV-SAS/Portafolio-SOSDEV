@@ -2396,3 +2396,39 @@ ol {
   .page-hero { grid-template-columns: 1fr; }
   .service-artwork { width: min(100%, 580px); margin-inline: auto; }
 }
+
+.project-grid, .specialist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 3rem);
+}
+.project-art {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+}
+.landing-art img { width: 100%; height: 100%; object-fit: cover; }
+.phone-art { justify-content: center; gap: 6%; padding: 3%; background: radial-gradient(ellipse at bottom, #79654f, #292820); }
+.phone-art img { width: auto; height: 100%; object-fit: contain; border-radius: 8px; }
+.project-grid h3, .specialist h3 { margin: .4rem 0; line-height: 1.15; }
+.project-grid h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.project-grid p, .specialist p { color: var(--text-soft); }
+.specialist { border-top: 1px solid var(--border); padding: 1.5rem 0; display: flex; gap: 1.2rem; }
+.specialist svg { flex: none; width: 32px; height: 32px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.specialist strong { display: block; margin-bottom: .8rem; }
+@media (max-width: 720px) {
+  .project-grid, .specialist-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: reveal-theme .55s var(--ease-out) both; }
+  @keyframes reveal-theme {
+    from { clip-path: circle(0 at var(--reveal-origin)); }
+    to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+  }
+  .landing-art img { transition: transform .45s var(--ease-out); }
+  .landing-art:hover img, .landing-art:focus-visible img { transform: scale(1.025); }
+}

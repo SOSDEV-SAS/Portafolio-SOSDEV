@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { specialistServices } from "../specialist-services";
 import Script from "next/script";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 import { formContent } from "../content";
@@ -16,6 +17,7 @@ type ApiResponse = {
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const supportedServices = new Set([
+  ...specialistServices.map((service) => service.id),
   "landing",
   "ecommerce",
   "web_app",
@@ -175,6 +177,7 @@ export default function ContactForm({
           <span>{copy.service}</span>
           <select ref={serviceRef} name="service" defaultValue="" required>
             <option value="" disabled>{copy.select}</option>
+            {specialistServices.map((service) => <option value={service.id} key={service.id}>{service.name[locale]}</option>)}
             {copy.services.map(([value, label]) => (
               <option value={value} key={value}>{label}</option>
             ))}

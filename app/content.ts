@@ -12,6 +12,7 @@ export const seoContent: Record<Locale, Record<PageKey, SeoEntry>> = {
       description:
         "Creamos páginas web, ecommerce, aplicaciones y automatizaciones para convertir procesos empresariales en crecimiento medible.",
     },
+    webApps: { title: "Aplicaciones web a medida | SOSDEV", description: "Portales, herramientas internas y paneles diseñados para los equipos que los usan." },
     services: {
       title: "Servicios de desarrollo de software | SOSDEV",
       description:
@@ -54,6 +55,7 @@ export const seoContent: Record<Locale, Record<PageKey, SeoEntry>> = {
       description:
         "We build websites, ecommerce, web applications, and automation that turn business processes into measurable growth.",
     },
+    webApps: { title: "Custom web applications | SOSDEV", description: "Portals, internal tools and dashboards designed around the teams that use them." },
     services: {
       title: "Software development services | SOSDEV",
       description:
@@ -94,6 +96,7 @@ export const seoContent: Record<Locale, Record<PageKey, SeoEntry>> = {
 
 export const uiContent = {
   es: {
+    webApps: "Aplicaciones web",
     skip: "Saltar al contenido",
     navLabel: "Navegación principal",
     home: "Inicio",
@@ -123,6 +126,7 @@ export const uiContent = {
     whatsapp: "WhatsApp",
   },
   en: {
+    webApps: "Web applications",
     skip: "Skip to content",
     navLabel: "Main navigation",
     home: "Home",
@@ -171,7 +175,7 @@ export const homeContent = {
     servicesTitle: "Unimos la experiencia del cliente con la operación interna.",
     serviceCards: [
       {
-        key: "services" as PageKey,
+        key: "webApps" as PageKey,
         number: "01",
         title: "Desarrollo web",
         copy: "Sitios y aplicaciones rápidas, accesibles y preparadas para integrarse con su operación.",
@@ -232,7 +236,7 @@ export const homeContent = {
     servicesTitle: "We connect customer experience with internal operations.",
     serviceCards: [
       {
-        key: "services" as PageKey,
+        key: "webApps" as PageKey,
         number: "01",
         title: "Web development",
         copy: "Fast, accessible websites and applications ready to integrate with your operations.",
@@ -286,7 +290,7 @@ export const servicesContent = {
       "Combinamos estrategia, producto, integración e infraestructura para evitar piezas aisladas que después nadie puede mantener.",
     items: [
       {
-        key: "services" as PageKey,
+        key: "webApps" as PageKey,
         title: "Aplicaciones web a medida",
         copy: "Portales, paneles, herramientas internas y productos digitales adaptados a usuarios, permisos y datos reales.",
         bullets: ["Diseño responsive", "Integraciones y APIs", "Accesibilidad y rendimiento"],
@@ -295,19 +299,19 @@ export const servicesContent = {
         key: "ecommerce" as PageKey,
         title: "Ecommerce",
         copy: "Tiendas online y flujos de compra conectados con la operación comercial.",
-        bullets: ["Catálogo y administración", "Pagos y envíos", "Analítica preparada"],
+        bullets: ["Catálogo y administración", "Pagos y envíos", "Seguimiento de carritos y conciliación de pedidos"],
       },
       {
         key: "sales" as PageKey,
         title: "Ventas digitales",
         copy: "Páginas y flujos que capturan solicitudes y las llevan al canal correcto.",
-        bullets: ["Landing pages", "CRM y WhatsApp", "Automatización comercial"],
+        bullets: ["Landing pages", "CRM y WhatsApp", "Seguimiento de consultas y tiempos de respuesta"],
       },
       {
         key: "automations" as PageKey,
         title: "Automatización e IA",
         copy: "Procesos conectados para reducir trabajo manual y aprovechar mejor la información.",
-        bullets: ["Flujos e integraciones", "Asistentes y clasificación", "Monitoreo operativo"],
+        bullets: ["Flujos e integraciones", "Asistentes y clasificación", "Alertas de fallos y recuperación de tareas"],
       },
     ],
     methodTitle: "Una base técnica que puede evolucionar.",
@@ -323,7 +327,7 @@ export const servicesContent = {
       "We combine strategy, product, integrations, and infrastructure to avoid isolated pieces that become difficult to maintain.",
     items: [
       {
-        key: "services" as PageKey,
+        key: "webApps" as PageKey,
         title: "Custom web applications",
         copy: "Portals, dashboards, internal tools, and digital products adapted to real users, permissions, and data.",
         bullets: ["Responsive design", "Integrations and APIs", "Accessibility and performance"],
@@ -332,19 +336,19 @@ export const servicesContent = {
         key: "ecommerce" as PageKey,
         title: "Ecommerce",
         copy: "Online stores and buying flows connected to commercial operations.",
-        bullets: ["Catalog and management", "Payments and shipping", "Analytics-ready"],
+        bullets: ["Catalog and management", "Payments and shipping", "Cart tracking and order reconciliation"],
       },
       {
         key: "sales" as PageKey,
         title: "Digital sales",
         copy: "Pages and workflows that capture requests and send them to the right channel.",
-        bullets: ["Landing pages", "CRM and WhatsApp", "Sales automation"],
+        bullets: ["Landing pages", "CRM and WhatsApp", "Lead follow-up and response times"],
       },
       {
         key: "automations" as PageKey,
         title: "Automation and AI",
         copy: "Connected processes that reduce manual work and make better use of information.",
-        bullets: ["Workflows and integrations", "Assistants and classification", "Operational monitoring"],
+        bullets: ["Workflows and integrations", "Assistants and classification", "Failure alerts and task recovery"],
       },
     ],
     methodTitle: "A technical foundation that can evolve.",
@@ -356,6 +360,72 @@ export const servicesContent = {
 };
 
 export const solutionPages = {
+  webApps: {
+  "es": {
+    "eyebrow": "Aplicaciones web a medida",
+    "title": "Un espacio de trabajo para cada equipo.",
+    "description": "Reunimos en un portal los pedidos, documentos y aprobaciones que hoy pasan por correos y hojas de cálculo.",
+    "introTitle": "Del formulario al seguimiento.",
+    "introCopy": "Diseñamos el recorrido con quienes reciben la solicitud, la revisan y responden. Cada persona ve sus tareas pendientes y el historial de cambios.",
+    "pillars": [
+      [
+        "01",
+        "Portales de clientes",
+        "Consulte estados y entregue documentos desde el móvil."
+      ],
+      [
+        "02",
+        "Herramientas internas",
+        "Asigne responsables y controle quién puede consultar o editar cada registro."
+      ],
+      [
+        "03",
+        "Paneles de operación",
+        "Detecte retrasos y exporte los datos que necesita su equipo."
+      ]
+    ],
+    "scopeTitle": "Qué incluye el primer módulo",
+    "disclaimer": "Acordamos los roles, las integraciones y los criterios de aceptación antes de desarrollar.",
+    "scope": [
+      "Mapa del proceso y prototipo navegable",
+      "Flujo principal con permisos y validación de datos",
+      "Pruebas, despliegue y guía de uso"
+    ],
+    "ctaTitle": "¿Qué proceso quiere llevar a la web?"
+  },
+  "en": {
+    "eyebrow": "Custom web applications",
+    "title": "A workspace for each team.",
+    "description": "Bring orders, documents and approvals out of email threads and spreadsheets into a shared portal.",
+    "introTitle": "From submission to follow-up.",
+    "introCopy": "We map the journey with the people receiving, reviewing and answering each request. Everyone can see their pending tasks and the history of each change.",
+    "pillars": [
+      [
+        "01",
+        "Client portals",
+        "Check progress and submit documents from a phone."
+      ],
+      [
+        "02",
+        "Internal tools",
+        "Assign owners and decide who can read or edit each record."
+      ],
+      [
+        "03",
+        "Operations dashboards",
+        "Spot delays and export the data your team needs."
+      ]
+    ],
+    "scopeTitle": "Inside the first module",
+    "disclaimer": "We agree on roles, integrations and acceptance criteria before development.",
+    "scope": [
+      "Process map and interactive prototype",
+      "Core workflow with roles and validation",
+      "Testing, deployment and a user guide"
+    ],
+    "ctaTitle": "Which process would you bring online?"
+  }
+},
   ecommerce: {
     es: {
       eyebrow: "Desarrollo de páginas web ecommerce",
@@ -555,7 +625,7 @@ export const pricingContent = {
         currency: "",
         suffix: "from",
         description: "For presenting an offer and capturing requests clearly.",
-        features: ["Responsive design", "Up to 5 sections", "Contact form", "Essential technical SEO", "Analytics-ready integration"],
+        features: ["Responsive design", "Up to 5 sections", "Contact form", "Essential technical SEO", "Cart tracking and order reconciliation integration"],
         exclusions: "Domain, hosting, content, licenses, and taxes are quoted separately when applicable.",
       },
       {

@@ -4,6 +4,7 @@ export type Locale = (typeof locales)[number];
 
 export const pageKeys = [
   "home",
+  "webApps",
   "services",
   "ecommerce",
   "sales",
@@ -22,6 +23,7 @@ export const contactPhoneHref = "+573248360548";
 
 export const routeSegments: Record<PageKey, Record<Locale, string>> = {
   home: { es: "", en: "" },
+  webApps: { es: "aplicaciones-web", en: "web-applications" },
   services: { es: "servicios", en: "services" },
   ecommerce: { es: "ecommerce", en: "ecommerce" },
   sales: { es: "ventas", en: "sales" },

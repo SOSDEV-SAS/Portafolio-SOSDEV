@@ -41,9 +41,9 @@ export function buildMetadata(locale: Locale, page: PageKey): Metadata {
       alternateLocale: locale === "es" ? ["en_US"] : ["es_CO"],
       images: [
         {
-          url: "/og-v2.jpg",
-          width: 1200,
-          height: 630,
+          url: "/og-v2.webp",
+          width: 3840,
+          height: 2016,
           alt: locale === "es" ? "SOSDEV, software para empresas" : "SOSDEV, software for businesses",
         },
       ],
@@ -52,7 +52,7 @@ export function buildMetadata(locale: Locale, page: PageKey): Metadata {
       card: "summary_large_image",
       title: seo.title,
       description: seo.description,
-      images: ["/og-v2.jpg"],
+      images: ["/og-v2.webp"],
     },
     robots: { index: true, follow: true },
   };
@@ -96,7 +96,7 @@ function getSchemas(locale: Locale, page: PageKey) {
     );
   }
 
-  if (["services", "ecommerce", "sales", "automations"].includes(page)) {
+  if (["webApps", "services", "ecommerce", "sales", "automations"].includes(page)) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Service",

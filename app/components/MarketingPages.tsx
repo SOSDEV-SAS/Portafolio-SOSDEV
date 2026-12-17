@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import ContactForm from "./ContactForm";
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from "./Icons";
+import Projects from "./Projects";
+import SpecialistCatalog from "./SpecialistCatalog";
 import SystemMap from "./SystemMap";
 import {
   contactContent,
@@ -58,7 +60,7 @@ function PageHero({
         </div>
       </div>
       <div className="service-artwork" aria-hidden="true" data-reveal>
-        <Image src="/assets/sosdev-modular-connections.webp" alt="" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 40vw" />
+        <picture><source media="(max-width: 760px)" srcSet="/assets/sosdev-modular-connections-768.webp" /><Image src="/assets/sosdev-modular-connections.webp" alt="" width={3840} height={2560} sizes="(max-width: 900px) 100vw, 40vw" /></picture>
       </div>
     </section>
   );
@@ -198,6 +200,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <Projects locale={locale} />
       <section className="content-section process-section">
         <div className="section-shell">
           <div className="section-heading" data-reveal>
@@ -268,13 +271,14 @@ export function ServicesPage({ locale }: { locale: Locale }) {
               <div><h2>{item.title}</h2><p>{item.copy}</p></div>
               <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
               <Link
-                href={item.key === "services" ? `${getPath(locale, "contact")}?service=web_app` : getPath(locale, item.key)}
+                href={getPath(locale, item.key)}
                 aria-label={`${ui.learnMore}: ${item.title}`}
               ><ArrowUpRightIcon className="inline-icon" /></Link>
             </article>
           ))}
         </div>
       </section>
+      <SpecialistCatalog locale={locale} />
       <section className="content-section section-shell method-panel" data-reveal>
         <div><span className="eyebrow">SOSDEV / {locale === "es" ? "Tecnología" : "Technology"}</span><h2>{copy.methodTitle}</h2><p>{copy.methodCopy}</p></div>
         <div className="capability-cloud">{copy.capabilities.map((capability) => <span key={capability}>{capability}</span>)}</div>
@@ -284,7 +288,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
   );
 }
 
-export function SolutionPage({ locale, page }: { locale: Locale; page: "ecommerce" | "sales" | "automations" }) {
+export function SolutionPage({ locale, page }: { locale: Locale; page: "webApps" | "ecommerce" | "sales" | "automations" }) {
   const copy = solutionPages[page][locale];
   return (
     <>
@@ -346,6 +350,7 @@ export function PricingPage({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+      <SpecialistCatalog locale={locale} pricing />
       <section className="content-section section-shell compare-section">
         <div data-reveal><span className="eyebrow">SOSDEV / {locale === "es" ? "Comparativa" : "Checklist"}</span><h2>{copy.compareTitle}</h2></div>
         <ol data-reveal>{copy.compare.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
@@ -414,6 +419,7 @@ export default function MarketingPage({
   switch (page) {
     case "home": return <HomePage locale={locale} />;
     case "services": return <ServicesPage locale={locale} />;
+    case "webApps": return <SolutionPage locale={locale} page={page} />;
     case "ecommerce": return <SolutionPage locale={locale} page="ecommerce" />;
     case "sales": return <SolutionPage locale={locale} page="sales" />;
     case "automations": return <SolutionPage locale={locale} page="automations" />;

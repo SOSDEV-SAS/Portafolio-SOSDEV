@@ -2,7 +2,8 @@ name: Validar exportacion Cloudflare Pages
 on:
   push:
     branches:
-      - migration/cloudflare-pages
+      - V2
+      - master
   pull_request:
     branches:
       - master

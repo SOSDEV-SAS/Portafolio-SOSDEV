@@ -10,6 +10,7 @@ import { uiContent } from "../content";
 type Theme = "light" | "dark";
 
 const solutionPages: PageKey[] = [
+  "webApps",
   "services",
   "ecommerce",
   "sales",
@@ -113,7 +114,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     };
   }, [menuOpen]);
 
-  const toggleTheme = () => {
+  const applyTheme = () => {
     const nextTheme: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
     document.documentElement.style.colorScheme = nextTheme;
@@ -125,8 +126,24 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     }
   };
 
+  const toggleTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      applyTheme();
+      return;
+    }
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const root = document.documentElement;
+    root.style.setProperty("--reveal-origin", `${x}px ${y}px`);
+    root.style.setProperty("--reveal-radius", `${radius}px`);
+    document.startViewTransition(applyTheme);
+  };
+
   const isSolutionActive = solutionPages.includes(currentPage);
   const solutionLinks = [
+    ["webApps", copy.webApps],
     ["services", copy.services],
     ["ecommerce", copy.ecommerce],
     ["sales", copy.sales],

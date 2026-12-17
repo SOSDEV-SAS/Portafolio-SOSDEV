@@ -1,6 +1,6 @@
 # Despliegue de SOSDEV en Cloudflare Pages
 
-Rama: `migration/cloudflare-pages`. Produccion actual (`master`) NO fue modificada.
+Desarrollo en `V2`. Cloudflare Pages publica la rama `master` en el proyecto `portafolio-sosdev`.
 
 ## Arquitectura
 - Frontend Next.js con exportacion estatica a `out/`. No requiere Node ni Docker en produccion.
@@ -25,7 +25,7 @@ Un error `WORKER_SELF_REFERENCE` vinculado a `sosdev-profesional` (codigo Cloudf
 
 ## Configurar nuevo proyecto Pages (sin cambiar aun DNS)
 1. Cloudflare > Workers & Pages > Create application > **Continue to Pages / Get started** (enlace al pie) > Import an existing Git repository. Autorizar la organizacion SOSDEV-SAS.
-2. Seleccionar `Portafolio-SOSDEV` y, para pruebas de esta rama, usar `migration/cloudflare-pages` como production branch del proyecto de pruebas (NO asociar todavia el dominio).
+2. Seleccionar `Portafolio-SOSDEV` y usar `master` como production branch.
 3. Framework preset: **Next.js (Static HTML Export)**. Build command: `npm run build`.
 4. Build output directory: `out`. Root directory: `/`.
 5. Build environment variable: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Se incorpora al HTML en tiempo de compilacion.

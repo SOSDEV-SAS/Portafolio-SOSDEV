@@ -22,7 +22,7 @@ export default function SystemMap({
       </figcaption>
 
       <div className="system-artwork">
-        <Image src="/assets/sosdev-connected-systems.webp" alt="" width={1536} height={1024} sizes="(max-width: 900px) 100vw, 52vw" priority />
+        <picture><source media="(max-width: 760px)" srcSet="/assets/sosdev-connected-systems-768.webp" /><Image src="/assets/sosdev-connected-systems.webp" alt="" width={3840} height={2560} sizes="(max-width: 900px) 100vw, 52vw" priority /></picture>
         <span className="artwork-caption">SOSDEV / {coreLabel}</span>
       </div>
       <ol className="system-legend">

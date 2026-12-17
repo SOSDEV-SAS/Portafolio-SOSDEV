@@ -1,5 +1,7 @@
 // Cloudflare Pages Function: POST /api/contact.
 // No depende de Node.js, SMTP ni del homelab.
+import { specialistServices } from "../../app/specialist-services";
+
 type Env = {
   RESEND_API_KEY?: string;
   RESEND_FROM_EMAIL?: string;
@@ -10,6 +12,7 @@ type Env = {
 type Form = Record<string, unknown>;
 type Locale = "es" | "en";
 const SERVICE_LABELS: Record<string, Record<Locale, string>> = {
+  ...Object.fromEntries(specialistServices.map((service) => [service.id, service.name])),
   landing: { es: "Landing page", en: "Landing page" },
   ecommerce: { es: "Ecommerce", en: "Ecommerce" },
   web_app: { es: "Aplicación web o MVP", en: "Web application or MVP" },
