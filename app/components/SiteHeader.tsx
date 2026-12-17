@@ -19,7 +19,7 @@ const solutionPages: PageKey[] = [
 
 function Brand({ locale }: { locale: Locale }) {
   return (
-    <Link className="brand" href={getPath(locale, "home")} aria-label="SOSDEV">
+    <Link className="brand" href={getPath(locale, "home") + "#top"} aria-label="SOSDEV">
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 40 40" role="img">
           <path d="M10 13.5 20 7l10 6.5v13L20 33l-10-6.5Z" />
@@ -143,8 +143,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
   const isSolutionActive = solutionPages.includes(currentPage);
   const solutionLinks = [
-    ["webApps", copy.webApps],
     ["services", copy.services],
+    ["webApps", copy.webApps],
     ["ecommerce", copy.ecommerce],
     ["sales", copy.sales],
     ["automations", copy.automations],
@@ -158,7 +158,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
 
           <nav className="desktop-navigation" aria-label={copy.navLabel}>
             <Link
-              href={getPath(locale, "home")}
+              href={getPath(locale, "home") + "#top"}
               aria-current={currentPage === "home" ? "page" : undefined}
             >
               {copy.home}
@@ -183,6 +183,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                 ))}
               </div>
             </details>
+            <Link href={getPath(locale, "projects")} aria-current={currentPage === "projects" ? "page" : undefined}>{locale === "es" ? "Proyectos" : "Projects"}</Link>
             <Link
               href={getPath(locale, "pricing")}
               aria-current={currentPage === "pricing" ? "page" : undefined}
@@ -272,7 +273,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
               }}
             >
               <Link
-                href={getPath(locale, "home")}
+                href={getPath(locale, "home") + "#top"}
                 aria-current={currentPage === "home" ? "page" : undefined}
               >{copy.home}</Link>
               <span className="mobile-nav-label">{copy.solutions}</span>
@@ -285,6 +286,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                   {label}<ArrowUpRightIcon className="inline-icon" />
                 </Link>
               ))}
+              <Link href={getPath(locale, "projects")} aria-current={currentPage === "projects" ? "page" : undefined}>{locale === "es" ? "Proyectos" : "Projects"}</Link>
               <Link
                 href={getPath(locale, "pricing")}
                 aria-current={currentPage === "pricing" ? "page" : undefined}

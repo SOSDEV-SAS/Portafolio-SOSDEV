@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ContactForm from "./ContactForm";
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from "./Icons";
+import TechnologyCarousel from "./TechnologyCarousel";
 import Projects from "./Projects";
 import SpecialistCatalog from "./SpecialistCatalog";
 import SystemMap from "./SystemMap";
@@ -200,7 +201,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Projects locale={locale} />
+      <SpecialistCatalog locale={locale} />
       <section className="content-section process-section">
         <div className="section-shell">
           <div className="section-heading" data-reveal>
@@ -281,7 +282,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
       <SpecialistCatalog locale={locale} />
       <section className="content-section section-shell method-panel" data-reveal>
         <div><span className="eyebrow">SOSDEV / {locale === "es" ? "Tecnología" : "Technology"}</span><h2>{copy.methodTitle}</h2><p>{copy.methodCopy}</p></div>
-        <div className="capability-cloud">{copy.capabilities.map((capability) => <span key={capability}>{capability}</span>)}</div>
+        <TechnologyCarousel locale={locale} />
       </section>
       <CallToAction locale={locale} title={copy.ctaTitle} />
     </>
@@ -417,6 +418,7 @@ export default function MarketingPage({
   page: PageKey;
 }) {
   switch (page) {
+    case "projects": return <Projects locale={locale} />;
     case "home": return <HomePage locale={locale} />;
     case "services": return <ServicesPage locale={locale} />;
     case "webApps": return <SolutionPage locale={locale} page={page} />;

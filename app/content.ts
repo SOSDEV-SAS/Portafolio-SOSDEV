@@ -7,6 +7,7 @@ export type SeoEntry = {
 
 export const seoContent: Record<Locale, Record<PageKey, SeoEntry>> = {
   es: {
+    projects: {"title": "Proyectos realizados | SOSDEV", "description": "Galería de sitios web y aplicaciones Android creados por SOSDEV."},
     home: {
       title: "SOSDEV | Desarrollo web, ecommerce y automatización",
       description:
@@ -50,6 +51,7 @@ export const seoContent: Record<Locale, Record<PageKey, SeoEntry>> = {
     },
   },
   en: {
+    projects: {"title": "Completed projects | SOSDEV", "description": "Explore websites and Android applications built by SOSDEV."},
     home: {
       title: "SOSDEV | Web development, ecommerce and automation",
       description:
@@ -847,6 +849,7 @@ export const faqContent = {
     description:
       "Priorizamos las preguntas que más se repiten al buscar desarrollo de software, aplicaciones web y páginas web en Medellín y Colombia. Respondemos desde el alcance real de SOSDEV, sin promesas genéricas.",
     clusters: [
+      {"id": "search", "title": "Visibilidad en Google y en IA", "items": [{"q": "¿Por qué mi página no aparece cuando la busco?", "a": "Primero inspeccionamos la URL en Google Search Console. Si falta en el índice, revisamos el acceso de Google, la etiqueta noindex, las redirecciones y la URL canónica. Si ya está indexada, analizamos las consultas y si la página responde a lo que busca el cliente."}, {"q": "¿Enviar el sitemap hace que Google publique todas mis páginas?", "a": "El sitemap ayuda a descubrir las URL. Verificamos que solo incluya páginas públicas y canónicas, revisamos errores de lectura y enlazamos las páginas importantes desde el sitio."}, {"q": "¿Pueden garantizar que mi negocio salga primero o lo recomiende una IA?", "a": "La selección depende de cada buscador o asistente. Podemos mejorar la información verificable sobre su negocio, medir impresiones y consultas, y seguir cuántas visitas se convierten en contactos."}]},
       {
         id: "software-medida",
         title: "Desarrollo de software a medida",
@@ -1002,6 +1005,7 @@ export const faqContent = {
     description:
       "We prioritize recurring questions about software development, web applications, and websites in Medellin and Colombia. We answer from SOSDEV's actual scope, without generic promises.",
     clusters: [
+      {"id": "search", "title": "Visibility in search and AI", "items": [{"q": "Why does my website not show up when I search?", "a": "We inspect the URL in Google Search Console. If it is missing from the index, we check crawler access, noindex directives, redirects and canonical URLs. If indexed, we review search queries and whether the page answers the customer’s question."}, {"q": "Will submitting a sitemap get every page indexed?", "a": "A sitemap helps Google discover URLs. We check that it lists public canonical pages, review processing errors and add internal links to important content."}, {"q": "Can you guarantee first place or a recommendation from an AI assistant?", "a": "Each search engine or assistant selects its own results. We improve verifiable business information, measure impressions and queries, and track visits that turn into enquiries."}]},
       {
         id: "custom-software",
         title: "Custom software development",

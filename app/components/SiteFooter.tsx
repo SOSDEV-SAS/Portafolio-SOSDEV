@@ -40,6 +40,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
 
         <div className="footer-column">
           <strong>SOSDEV</strong>
+          <a href="#top">{locale === "es" ? "Volver arriba ↑" : "Back to top ↑"}</a>
           <Link href={getPath(locale, "pricing")}>{copy.pricing}</Link>
           <Link href={getPath(locale, "faq")}>{copy.faq}</Link>
           <Link href={getPath(locale, "contact")}>{copy.contact}</Link>

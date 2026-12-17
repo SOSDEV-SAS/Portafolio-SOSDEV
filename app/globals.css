@@ -2432,3 +2432,21 @@ ol {
   .landing-art img { transition: transform .45s var(--ease-out); }
   .landing-art:hover img, .landing-art:focus-visible img { transform: scale(1.025); }
 }
+.tech-carousel { min-width:0; max-width:100%; }
+.tech-track { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding:8px 0; }
+.tech-track article { flex:0 0 min(220px,78%); scroll-snap-align:start; border:1px solid var(--border); background:var(--surface); border-radius:14px; padding:20px; }
+.tech-track article b { font:2.2rem monospace; color:var(--accent); }
+.tech-controls { display:flex; justify-content:flex-end; gap:8px; margin-top:10px; }
+.tech-controls button { background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:50%; width:44px; height:44px; cursor:pointer; }
+.contact-hero-signal i:nth-of-type(n) { inset:auto; width:88%; height:36%; border:1px solid var(--accent); background:transparent; transform:rotate(var(--angle)); }
+.contact-hero-signal i:nth-of-type(1) { --angle:0deg; }
+.contact-hero-signal i:nth-of-type(2) { --angle:60deg; }
+.contact-hero-signal i:nth-of-type(3) { --angle:120deg; }
+.contact-hero-signal i::after { content:""; position:absolute; left:50%; top:-4px; width:8px; height:8px; background:var(--accent); border-radius:50%; }
+@media(prefers-reduced-motion:no-preference) {
+ .tech-track { scroll-behavior:smooth; }
+ .tech-track article { transition:background .25s; }
+ .tech-track article:hover { background:var(--accent-soft); }
+ .contact-hero-signal i { animation:atom-spin 16s linear infinite; }
+ @keyframes atom-spin { to { transform:rotate(calc(var(--angle) + 360deg)); } }
+}

@@ -5,7 +5,7 @@ export default function Projects({ locale }: { locale: Locale }) {
   const es = locale === "es";
   return (
     <section id="projects" className="content-section section-shell">
-      <div className="section-heading"><h2>{es ? "Proyectos" : "Projects"}</h2></div>
+      <div className="section-heading"><h1>{es ? "Proyectos realizados" : "Completed projects"}</h1></div>
       <div className="project-grid">
         <article data-reveal>
           <a className="project-art landing-art" href="https://aventra.sosdev.com.co/" aria-label={es ? "Visitar Aventra web" : "Visit Aventra online"}>
